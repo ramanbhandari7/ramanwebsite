@@ -148,6 +148,13 @@ html:not(.js) .game{display:none}
 .address{margin-top:22px;font-weight:600;overflow-wrap:anywhere;user-select:all}
 .foot{background:var(--panel);color:var(--on-panel);padding-block:24px;font-size:15px}
 
+/* chat now: floating WhatsApp button */
+.chat{position:fixed;z-index:50;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 22px 0 16px;border-radius:999px;background:var(--ok);color:#fff;font-weight:700;font-size:18px;line-height:1;text-decoration:none;box-shadow:0 8px 20px rgba(0,20,60,.3);animation:chat-pulse 1.8s ease-out infinite}
+.chat .i{width:28px;height:28px}
+.chat:hover{transform:translateY(-2px)}
+@keyframes chat-pulse{0%{box-shadow:0 8px 20px rgba(0,20,60,.3),0 0 0 0 rgba(15,122,67,.7)}70%,100%{box-shadow:0 8px 20px rgba(0,20,60,.3),0 0 0 20px rgba(15,122,67,0)}}
+.foot{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+
 /* tablet */
 @media (min-width:700px){
   .hero{grid-template-columns:minmax(0,1fr) 280px}
@@ -180,9 +187,8 @@ html:not(.js) .game{display:none}
   .top nav{display:flex;margin-right:12px}
   .man{--h:clamp(560px,calc(100vh - var(--head) - 26px),820px)}
 }
-@media (max-width:370px){
-  .who img{display:none}
-  .msg{padding:0 11px}
+@media (max-width:699px){
+  .msg{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
