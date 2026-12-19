@@ -86,6 +86,7 @@
     line.hidden = true;
     result.hidden = false;
     result.querySelector('h2').focus();
+    game.dispatchEvent(new Event('stockdone'));
   }
 
   rack.addEventListener('click', function (e) {
