@@ -71,7 +71,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* the game: a pallet rack bay */
 html:not(.js) .game{display:none}
-.game{grid-area:game;position:relative;align-self:center;width:100%;max-width:540px;margin-inline:auto;background:var(--panel);color:var(--on-panel);border-radius:14px;padding:12px 12px 10px;min-width:0}
+.side{grid-area:game;align-self:center;display:grid;gap:22px;width:100%;max-width:540px;margin-inline:auto;min-width:0}
+.nowpic{display:none}
+.game{position:relative;width:100%;background:var(--panel);color:var(--on-panel);border-radius:14px;padding:12px 12px 10px;min-width:0}
 .pick{font-size:16px;font-weight:600;line-height:1.35;background:var(--paper);color:var(--deep);border-radius:8px;padding:9px 12px;text-wrap:balance}
 .pick strong{font-weight:700;font-size:1.2em;font-variant-numeric:tabular-nums;background:var(--accent);color:var(--deep);padding:0 6px;border-radius:4px;white-space:nowrap}
 .rack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px;padding:0 9px;border-inline:8px solid var(--panel-2);background:
@@ -191,7 +193,12 @@ html:not(.js) .game{display:none}
   .about .lead{font-size:17px}
   .actions{gap:10px}
   .about .btn{padding:0 16px}
-  .game{margin-block:20px}
+  .side{margin-block:20px}
+  .nowpic{display:block;justify-self:end;position:relative;width:158px;margin-right:clamp(0px,2vw,36px);padding:7px 7px 9px;background:var(--paper);color:var(--deep);box-shadow:0 14px 26px rgba(0,47,108,.25);rotate:4deg;transition:rotate .25s ease,scale .25s ease}
+  .nowpic::before{content:"";position:absolute;top:-11px;left:50%;width:76px;height:22px;transform:translateX(-50%) rotate(-3deg);background:color-mix(in srgb,var(--accent) 88%,transparent)}
+  .nowpic img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 25%}
+  .nowpic figcaption{padding-top:7px;font-weight:700;font-size:15px;line-height:1.2}
+  .nowpic:hover{rotate:0deg;scale:1.04}
   .box{height:clamp(86px,13vh,120px)}
 }
 @media (min-width:1240px){
