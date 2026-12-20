@@ -187,7 +187,7 @@ html:not(.js) .game{display:none}
   .shout{align-self:end;font-size:clamp(70px,min(9.2vw,15vh),132px);padding-block:28px 0}
   .fi .shout{font-size:clamp(60px,min(7.2vw,13vh),130px)}
   .man{--h:clamp(540px,calc(100vh - var(--head) - 26px),800px);align-self:end;height:var(--h);width:calc(var(--h) * .3716);min-height:0}
-  .man img{object-fit:contain;object-position:50% 100%}
+  .man img{object-fit:cover;object-position:50% 18%}
   .about{padding-block:22px 28px;align-self:start}
   .about h1{font-size:32px}
   .about .lead{font-size:17px}
