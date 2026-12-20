@@ -350,3 +350,10 @@ html:not(.js) .game{display:none}
 .foot .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between}
 .foot nav{display:flex;flex-wrap:wrap;gap:4px 20px}
 .foot a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:4px}
+
+/* hero: the cutout portrait sits on the page, no frame; headline still fits beside it */
+.man{border:0;background:none;box-shadow:none}
+.man img{object-fit:contain;object-position:50% 100%}
+@media (min-width:1000px){
+  .man{--h:clamp(540px,calc(100vh - var(--head) - 26px),800px);align-self:end;margin-top:0;height:var(--h);width:calc(var(--h) * .3716)}
+}
