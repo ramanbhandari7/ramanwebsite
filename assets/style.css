@@ -357,3 +357,14 @@ html:not(.js) .game{display:none}
 @media (min-width:1000px){
   .man{--h:clamp(540px,calc(100vh - var(--head) - 26px),800px);align-self:end;margin-top:0;height:var(--h);width:calc(var(--h) * .3716)}
 }
+
+/* hero fits the first screen on short laptop windows */
+.about .lead{max-width:30em;font-size:17px}
+@media (min-width:1000px){
+  .shout{font-size:clamp(54px,min(7.4vw,13vh),112px);padding-block:18px 0}
+  .fi .shout{font-size:clamp(48px,min(6.6vw,12vh),104px)}
+  .man{--h:clamp(420px,calc(100vh - var(--head) - 40px),760px);align-self:start;margin-top:10px;height:var(--h);width:calc(var(--h) * .3716)}
+  .about{padding-block:14px 20px}
+  .about h1{font-size:clamp(26px,3.4vh + 8px,32px)}
+  .side{margin-block:0;align-self:start;margin-top:40px}
+}
