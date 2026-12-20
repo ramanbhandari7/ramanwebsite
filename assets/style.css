@@ -344,8 +344,6 @@ html:not(.js) .game{display:none}
 .snap:hover{scale:1.02}
 .pins figure,.pins figure:nth-child(even){transform:none;border-radius:12px;padding:10px 10px 14px;box-shadow:0 10px 26px rgba(11,35,73,.14)}
 .pins img{aspect-ratio:4/5;object-position:50% 20%;border-radius:6px}
-.chat{animation:none}
-.chat .i,.callfab .i{animation:none}
 .foot{padding-block:36px calc(96px + env(safe-area-inset-bottom,0px))}
 .foot .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between}
 .foot nav{display:flex;flex-wrap:wrap;gap:4px 20px}
@@ -368,3 +366,8 @@ html:not(.js) .game{display:none}
   .about h1{font-size:clamp(26px,3.4vh + 8px,32px)}
   .side{margin-block:0;align-self:start;margin-top:40px}
 }
+
+/* small screens: comfortable tap targets */
+.foot a{min-width:44px;padding-inline:8px;justify-content:center}
+.lang{min-width:44px}
+@media (max-width:699px){.foot{padding-bottom:calc(170px + env(safe-area-inset-bottom,0px))}}
