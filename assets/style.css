@@ -368,3 +368,10 @@ html:not(.js) .game{display:none}
   .about h1{font-size:clamp(26px,3.4vh + 8px,32px)}
   .side{margin-block:0;align-self:start;margin-top:40px}
 }
+
+
+/* public page-view counter */
+.visitor-counter{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(255,255,255,.06);font-size:14px;line-height:1.2}
+.visitor-counter span{color:var(--muted);font-weight:500}
+.visitor-counter strong{color:var(--on-panel);font-variant-numeric:tabular-nums;font-weight:800;letter-spacing:.02em}
+@media(max-width:699px){.visitor-counter{order:3}}
