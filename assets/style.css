@@ -370,7 +370,6 @@ html:not(.js) .game{display:none}
   .side{margin-block:0;align-self:start;margin-top:40px}
 }
 
-
 /* public page-view counter */
 .visitor-counter{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(255,255,255,.06);font-size:14px;line-height:1.2}
 .visitor-counter span{color:var(--muted);font-weight:500}
@@ -378,20 +377,27 @@ html:not(.js) .game{display:none}
 @media(max-width:699px){.visitor-counter{order:3}}
 
 /* =========================================
-   WHATSAPP BUTTON BLINKING ANIMATION
+   WHATSAPP AND CALL BUTTON BLINKING
    ========================================= */
 
-/* Header and regular WhatsApp buttons */
+/* WhatsApp header and regular buttons */
 .msg,
 .wa {
   animation: whatsapp-pulse 2s ease-in-out infinite;
 }
 
-/* Floating WhatsApp button: preserve its existing shadow */
+/* Floating WhatsApp button */
 .chat {
   animation: whatsapp-chat-pulse 2s ease-in-out infinite;
 }
 
+/* Header, regular and floating call buttons */
+.call,
+.callfab {
+  animation: call-pulse 2s ease-in-out infinite;
+}
+
+/* Green WhatsApp pulse */
 @keyframes whatsapp-pulse {
   0%, 100% {
     box-shadow: 0 0 0 0 rgba(15, 122, 67, 0.35);
@@ -401,6 +407,7 @@ html:not(.js) .game{display:none}
   }
 }
 
+/* Floating WhatsApp pulse: preserves its shadow */
 @keyframes whatsapp-chat-pulse {
   0%, 100% {
     box-shadow: 0 8px 20px rgba(0, 20, 60, 0.3),
@@ -409,5 +416,17 @@ html:not(.js) .game{display:none}
   70% {
     box-shadow: 0 8px 20px rgba(0, 20, 60, 0.3),
                 0 0 0 20px rgba(15, 122, 67, 0);
+  }
+}
+
+/* Blue call-button pulse */
+@keyframes call-pulse {
+  0%, 100% {
+    box-shadow: 0 8px 20px rgba(0, 20, 60, 0.2),
+                0 0 0 0 rgba(0, 47, 108, 0.4);
+  }
+  70% {
+    box-shadow: 0 8px 20px rgba(0, 20, 60, 0.2),
+                0 0 0 12px rgba(0, 47, 108, 0);
   }
 }
