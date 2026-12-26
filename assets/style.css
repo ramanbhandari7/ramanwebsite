@@ -1,3 +1,4 @@
+
 /* Layout: a Finnish blue and white poster with hi-vis yellow touches. Headline, the man, and a pallet rack you can play, then his route from Doha to Espoo. */
 @font-face{font-family:'Big Shoulders';font-weight:800;font-display:swap;src:url(fonts/big-shoulders-display-latin-800-normal.woff2) format('woff2')}
 @font-face{font-family:'Big Shoulders';font-weight:900;font-display:swap;src:url(fonts/big-shoulders-display-latin-900-normal.woff2) format('woff2')}
@@ -375,3 +376,38 @@ html:not(.js) .game{display:none}
 .visitor-counter span{color:var(--muted);font-weight:500}
 .visitor-counter strong{color:var(--on-panel);font-variant-numeric:tabular-nums;font-weight:800;letter-spacing:.02em}
 @media(max-width:699px){.visitor-counter{order:3}}
+
+/* =========================================
+   WHATSAPP BUTTON BLINKING ANIMATION
+   ========================================= */
+
+/* Header and regular WhatsApp buttons */
+.msg,
+.wa {
+  animation: whatsapp-pulse 2s ease-in-out infinite;
+}
+
+/* Floating WhatsApp button: preserve its existing shadow */
+.chat {
+  animation: whatsapp-chat-pulse 2s ease-in-out infinite;
+}
+
+@keyframes whatsapp-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(15, 122, 67, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(15, 122, 67, 0);
+  }
+}
+
+@keyframes whatsapp-chat-pulse {
+  0%, 100% {
+    box-shadow: 0 8px 20px rgba(0, 20, 60, 0.3),
+                0 0 0 0 rgba(15, 122, 67, 0.7);
+  }
+  70% {
+    box-shadow: 0 8px 20px rgba(0, 20, 60, 0.3),
+                0 0 0 20px rgba(15, 122, 67, 0);
+  }
+}
