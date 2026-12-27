@@ -102,3 +102,77 @@
     document.body.classList.toggle('at-end', list[list.length - 1].isIntersecting);
   }).observe(end);
 })();
+
+/* share my profile: the device share sheet, or copy the link */
+document.querySelectorAll('[data-share]').forEach(function (b) {
+  var status = b.parentNode.querySelector('.share-status');
+  function copy() {
+    var url = b.getAttribute('data-share');
+    var done = navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject();
+    done.then(function () { status.textContent = b.getAttribute('data-copied'); }, function () { status.textContent = url; });
+  }
+  b.addEventListener('click', function () {
+    status.textContent = '';
+    if (navigator.share) navigator.share({ title: document.title, url: b.getAttribute('data-share') }).catch(function (e) { if (e.name !== 'AbortError') copy(); });
+    else copy();
+  });
+});
+
+/* game sounds: off until the visitor switches them on */
+(function () {
+  var game = document.getElementById('game');
+  var Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!game || !Ctx) return;
+  var fi = document.documentElement.lang === 'fi', on = false, ctx;
+  var btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'sound';
+  function label() { btn.textContent = (on ? '🔊 ' : '🔇 ') + (fi ? (on ? 'Äänet päällä' : 'Äänet pois') : (on ? 'Sound on' : 'Sound off')); btn.setAttribute('aria-pressed', String(on)); }
+  function tone(freq, at, len, type) {
+    var o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + at;
+    o.type = type || 'square'; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.08, t); g.gain.exponentialRampToValueAtTime(0.001, t + len);
+    o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + len);
+  }
+  btn.addEventListener('click', function () {
+    on = !on; label();
+    if (on) { ctx = ctx || new Ctx(); ctx.resume(); tone(1800, 0, 0.09); }
+  });
+  label(); game.appendChild(btn);
+  game.querySelector('.rack').addEventListener('click', function (e) {
+    var b = e.target.closest('.box');
+    if (!on || !b) return;
+    if (b.classList.contains('found')) tone(1800, 0, 0.12);
+    else if (b.classList.contains('no')) tone(160, 0, 0.25, 'sawtooth');
+  });
+  game.addEventListener('stockdone', function () { if (on) [660, 880, 1320].forEach(function (f, i) { tone(f, 0.15 + i * 0.12, 0.25, 'triangle'); }); });
+})();
+
+/* a small truck follows the reader down the route from Doha to Espoo */
+(function () {
+  var list = document.querySelector('.stops');
+  if (!list) return;
+  list.style.position = 'relative';
+  var truck = document.createElement('li');
+  truck.className = 'truck'; truck.setAttribute('aria-hidden', 'true');
+  truck.innerHTML = '<svg viewBox="0 0 24 24"><path d="M2 5h12v11H2zM15 9h4l3 4v3h-7zM6 20a2 2 0 100-4 2 2 0 000 4zm11 0a2 2 0 100-4 2 2 0 000 4z"/></svg>';
+  list.appendChild(truck);
+  var wait = false;
+  function move() {
+    wait = false;
+    var r = list.getBoundingClientRect();
+    var y = Math.max(0, Math.min(r.height - 28, window.innerHeight * 0.5 - r.top));
+    truck.style.translate = '0 ' + Math.round(y) + 'px';
+  }
+  window.addEventListener('scroll', function () { if (!wait) { wait = true; requestAnimationFrame(move); } }, { passive: true });
+  move();
+})();
+
+/* soft fade when switching light and dark */
+(function () {
+  var b = document.querySelector('.theme');
+  if (b) b.addEventListener('click', function () {
+    var root = document.documentElement;
+    root.classList.add('theming');
+    setTimeout(function () { root.classList.remove('theming'); }, 400);
+  }, true);
+})();
