@@ -72,6 +72,8 @@
     document.removeEventListener('visibilitychange', arm);
   }
   function show() {
+    var consent = document.getElementById('consent');
+    if (consent && !consent.hidden) return arm(); // wait until the cookie question is answered
     stop(); // no timer runs while the popup is open
     nudge.hidden = false;
   }

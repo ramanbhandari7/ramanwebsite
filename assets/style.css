@@ -357,66 +357,11 @@ html:not(.js) .game{display:none}
 .visitor-counter strong{color:var(--on-panel);font-variant-numeric:tabular-nums;font-weight:800;letter-spacing:.02em}
 @media(max-width:699px){.visitor-counter{order:3}}
 
-/* =========================================
-   WHATSAPP AND CALL BUTTON PULSE
-   Mobile + desktop
-   ========================================= */
-
+/* only the floating WhatsApp and call buttons blink, in yellow */
 @media (prefers-reduced-motion: no-preference) {
-
-  /* WhatsApp header and contact buttons */
-  .msg,
-  .btn.wa {
-    animation: whatsapp-pulse 2s ease-in-out infinite !important;
-  }
-
-  /* Floating WhatsApp button — mobile and desktop */
-  .chat {
-    animation: whatsapp-chat-pulse 2s ease-in-out infinite !important;
-  }
-
-  /* Call buttons — header, contact and floating */
-  .call,
-  .btn.call,
-  .callfab {
-    animation: call-pulse 2s ease-in-out infinite !important;
-  }
-
-  /* Green WhatsApp pulse */
-  @keyframes whatsapp-pulse {
-    0%, 100% {
-      box-shadow: 0 0 0 0 rgba(15, 122, 67, .4);
-    }
-    50% {
-      box-shadow: 0 0 0 9px rgba(15, 122, 67, 0);
-    }
-  }
-
-  /* Floating WhatsApp pulse */
-  @keyframes whatsapp-chat-pulse {
-    0%, 100% {
-      box-shadow:
-        0 8px 20px rgba(0, 20, 60, .3),
-        0 0 0 0 rgba(15, 122, 67, .7);
-    }
-    70% {
-      box-shadow:
-        0 8px 20px rgba(0, 20, 60, .3),
-        0 0 0 20px rgba(15, 122, 67, 0);
-    }
-  }
-
-  /* Blue call pulse */
-  @keyframes call-pulse {
-    0%, 100% {
-      box-shadow:
-        0 8px 20px rgba(0, 20, 60, .2),
-        0 0 0 0 rgba(0, 47, 108, .5);
-    }
-    70% {
-      box-shadow:
-        0 8px 20px rgba(0, 20, 60, .2),
-        0 0 0 14px rgba(0, 47, 108, 0);
-    }
+  .chat, .callfab { animation: yellow-blink 1.4s ease-out infinite; }
+  @keyframes yellow-blink {
+    0% { box-shadow: 0 8px 20px rgba(0,20,60,.3), 0 0 0 0 #FFD400; }
+    70%, 100% { box-shadow: 0 8px 20px rgba(0,20,60,.3), 0 0 0 18px rgba(255,212,0,0); }
   }
 }
