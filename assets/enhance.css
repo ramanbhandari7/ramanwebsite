@@ -1,0 +1,92 @@
+/* Theme switch, flags, mobile menu, idle popup and footer. Loaded after style.css. */
+
+/* header controls */
+.flags{display:flex;align-items:center;gap:6px;flex:none}
+.flags img{height:26px;width:auto;max-width:none}
+.iconbtn{display:none;place-items:center;flex:none;width:44px;height:44px;padding:0;border:2px solid var(--ink);border-radius:10px;background:transparent;color:var(--ink)}
+.js .iconbtn{display:grid}
+.iconbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.theme .sun,[data-theme="dark"] .theme .moon{display:none}
+[data-theme="dark"] .theme .sun{display:block}
+
+/* hamburger: below 1240px */
+.burger span,.burger span::before,.burger span::after{display:block;width:20px;height:2.5px;border-radius:2px;background:currentColor;transition:transform .25s ease,background-color .2s}
+.burger span{position:relative}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0}
+.burger span::before{transform:translateY(-6px)}
+.burger span::after{transform:translateY(6px)}
+.burger[aria-expanded="true"] span{background:transparent}
+.burger[aria-expanded="true"] span::before{transform:rotate(45deg)}
+.burger[aria-expanded="true"] span::after{transform:rotate(-45deg)}
+.top nav .nav-extra{display:none}
+@media (max-width:1239px){
+  .js .top nav{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:calc(100% + 3px);max-height:calc(100vh - var(--head) - 8px);max-height:calc(100dvh - var(--head) - 8px);overflow-y:auto;background:var(--bg);border-bottom:3px solid var(--ink);box-shadow:0 18px 30px rgba(0,20,60,.25);padding:8px max(var(--gutter-r),3vw) 16px max(var(--gutter-l),3vw);visibility:hidden;opacity:0;transform:translateY(-10px);transition:opacity .22s ease,transform .22s ease,visibility 0s .22s}
+  .js .top nav.open{visibility:visible;opacity:1;transform:none;transition:opacity .22s ease,transform .22s ease}
+  .js .top nav a{justify-content:flex-start;min-height:48px;font-size:18px;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+  .js .top nav .nav-extra{display:flex}
+}
+@media (min-width:1240px){.js .burger{display:none}}
+@media (max-width:999px){.msg,.call{display:none}}
+@media (max-width:479px){
+  .top .wrap{gap:6px}
+  .who img{display:none}
+  .who small{display:none}
+  .flags{gap:4px}
+  .flags img{height:20px}
+  .lang{min-width:30px;padding:0 2px}
+}
+@media (max-width:339px){.who b{font-size:14px}.flags img{height:16px}}
+
+/* footer */
+.foot{padding-block:44px calc(96px + env(safe-area-inset-bottom,0px))}
+.foot .wrap{display:block}
+.foot-grid{display:grid;gap:28px}
+.foot h2{font-size:15px;font-weight:700;color:var(--accent);margin:0 0 6px}
+.foot-brand b{display:block;font-family:var(--display);font-weight:900;font-size:34px;line-height:1;text-transform:uppercase}
+.foot-brand p{margin-top:10px;max-width:28em;color:var(--muted)}
+.foot nav,.foot-col ul{display:flex;flex-direction:column;align-items:flex-start;gap:0}
+.foot a{overflow-wrap:anywhere}
+.foot .btn{margin-top:10px;font-size:16px}
+.foot-bottom{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-top:30px;padding-top:18px;border-top:1px solid rgba(255,255,255,.2)}
+@media (min-width:700px){.foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1000px){.foot-grid{grid-template-columns:1.5fr 1fr 1.4fr 1fr}.foot{padding-bottom:64px}}
+/* keep the floating buttons off the footer text */
+@media (min-width:700px){.foot .wrap{padding-right:max(var(--gutter-r),3vw,200px)}}
+
+/* idle popup: a comic speech bubble */
+.nudge{position:fixed;z-index:80;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(350px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow-y:auto;padding:0 6px 6px 0;animation:nudge-in .5s cubic-bezier(.3,1.5,.5,1) both}
+.nudge[hidden]{display:none}
+.bubble{position:relative;background:#fff;color:#002F6C;border:3px solid #002F6C;border-radius:22px;box-shadow:6px 6px 0 #FFD400;padding:18px 18px 16px}
+.bubble p{font-weight:600;padding-right:34px}
+.nudge-close{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;background:transparent;font-size:28px;line-height:1;color:#002F6C;border-radius:50%}
+.nudge-wa{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:14px;min-height:52px;padding:6px 12px;background:#0F7A43;color:#fff;border:3px solid #002F6C;border-radius:14px;box-shadow:4px 4px 0 #002F6C;font-weight:700;text-decoration:none;text-align:center;rotate:-1deg}
+.nudge-wa:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 #002F6C}
+.mascot{display:block;width:104px;height:92px;margin:16px 14px 0 auto;animation:bob 2.4s ease-in-out infinite}
+.mascot .hand{transform-origin:100px 54px;animation:wave 1.2s ease-in-out infinite}
+@keyframes nudge-in{from{opacity:0;transform:translateY(40px) scale(.85)}}
+@keyframes bob{50%{transform:translateY(-5px)}}
+@keyframes wave{50%{transform:rotate(18deg)}}
+@media (max-height:480px){.mascot{display:none}}
+
+/* theme change: fade colours only while switching */
+.theming,.theming *{transition:background-color .35s ease,color .35s ease,border-color .35s ease!important}
+
+/* dark theme */
+[data-theme="dark"]{--bg:#081530;--ink:#E6EFFF;--on-ink:#081530;--panel:#0E2250;--panel-2:#24447F;--muted:#AFC6EC;--soft:#0B1A3B;--soft-ink:#E6EFFF;--kraft:#B5834B;color-scheme:dark}
+[data-theme="dark"] .pack{background:#2B2216}
+[data-theme="dark"] :is(.sheet,.work-card,.proof li,.sample-table,.pins figure){background:#142A57;color:#E6EFFF}
+[data-theme="dark"] .proof li{border-color:#35538F}
+[data-theme="dark"] .sample-table thead th{background:#1F3C74}
+[data-theme="dark"] :is(.sample-table th,.sample-table td,.cols li){border-color:#35538F}
+[data-theme="dark"] .cols h3{border-color:#E6EFFF}
+[data-theme="dark"] .cols li::before{color:#002F6C}
+[data-theme="dark"] .bars{filter:invert(1) brightness(1.6) grayscale(1)}
+[data-theme="dark"] .box .tag{color:#002F6C}
+[data-theme="dark"] .btn.call{color:#081530}
+[data-theme="dark"] .result .btn.solid{color:#002F6C}
+
+@media (prefers-reduced-motion:reduce){.nudge,.mascot,.mascot .hand{animation:none}}
+
+/* speech bubble tail, and a clear corner while the popup is open */
+.bubble::after{content:"";position:absolute;right:58px;bottom:-12px;width:18px;height:18px;background:#fff;border:solid #002F6C;border-width:0 3px 3px 0;transform:rotate(45deg)}
+body:has(.nudge:not([hidden])) :is(.chat,.callfab){visibility:hidden}
