@@ -1,4 +1,4 @@
-/* Extra motion: scroll reveals, progress bar, pointer parallax, confetti, idle screensaver.
+/* Extra motion: scroll reveals, progress bar, pointer parallax, confetti.
    Everything here is optional. The page reads the same without it, and it stays off for people who ask for reduced motion. */
 (function () {
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -74,63 +74,4 @@
     });
   }
 
-  // 5. Screensaver after a minute with no input. Any touch, key, scroll or mouse move brings the page back.
-  var saver = document.getElementById('saver');
-  if (saver && !reduce) {
-    var IDLE = 60000;
-    var card = saver.querySelector('.saver-card');
-    var timer, raf, on = false, shownAt = 0, last = 0, hits = 0;
-    var x = 0, y = 0, vx = 120, vy = 90, px = -1, py = -1;
-
-    var step = function (t) {
-      if (!on) return;
-      var dt = Math.min(0.05, (t - last) / 1000); last = t;
-      var W = saver.clientWidth, H = saver.clientHeight, w = card.offsetWidth, h = card.offsetHeight, hit = false;
-      x += vx * dt; y += vy * dt;
-      if (x <= 0) { x = 0; vx = Math.abs(vx); hit = true; } else if (x + w >= W) { x = W - w; vx = -Math.abs(vx); hit = true; }
-      if (y <= 0) { y = 0; vy = Math.abs(vy); hit = true; } else if (y + h >= H) { y = H - h; vy = -Math.abs(vy); hit = true; }
-      if (hit) saver.setAttribute('data-hit', String(++hits % 3));
-      card.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
-      raf = requestAnimationFrame(step);
-    };
-    var show = function () {
-      if (on || document.hidden) return;
-      on = true; shownAt = performance.now();
-      saver.hidden = false;
-      x = 20 + Math.random() * 60; y = 70 + Math.random() * 60; last = shownAt;
-      raf = requestAnimationFrame(step);
-      requestAnimationFrame(function () { saver.classList.add('on'); });
-    };
-    var hide = function () {
-      if (!on) return;
-      on = false;
-      cancelAnimationFrame(raf);
-      saver.classList.remove('on');
-      setTimeout(function () { if (!on) saver.hidden = true; }, 380);
-    };
-    var wake = function (e) {
-      if (on) {
-        // ignore the tiny pointer events some browsers fire when something appears under the mouse
-        if (performance.now() - shownAt < 700) return;
-        if (e.type === 'pointermove') {
-          var moved = px < 0 || Math.abs(e.clientX - px) + Math.abs(e.clientY - py) > 8;
-          px = e.clientX; py = e.clientY;
-          if (!moved) return;
-        }
-        hide();
-      } else if (e.type === 'pointermove') { px = e.clientX; py = e.clientY; }
-      clearTimeout(timer);
-      timer = setTimeout(show, IDLE);
-    };
-    ['pointerdown', 'pointermove', 'keydown', 'scroll', 'wheel', 'touchstart'].forEach(function (n) {
-      addEventListener(n, wake, { passive: true, capture: true });
-    });
-    document.addEventListener('visibilitychange', function () {
-      if (document.hidden) { clearTimeout(timer); hide(); } else { timer = setTimeout(show, IDLE); }
-    });
-    timer = setTimeout(show, IDLE);
-
-    // for testing and for the curious: add #screensaver to the address to see it straight away
-    if (location.hash === '#screensaver') setTimeout(show, 600);
-  }
 })();
