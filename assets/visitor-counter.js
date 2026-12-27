@@ -58,53 +58,37 @@
     animate(value);
     counter.setAttribute(
       "aria-label",
-      `Total visits: ${formatCount(value)}`
+      `${document.documentElement.lang === "fi" ? "Sivun katselut" : "Page views"}: ${formatCount(value)}`
     );
     counter.setAttribute("data-counter-status", "loaded");
   };
 
-  // Without consent the total is only read: nothing is stored and nothing is counted.
-  // With consent, one visit per browser per 24 hours is counted.
-  const KEY = "rb-visit-counted";
-  const DAY = 24 * 60 * 60 * 1000;
+  // Every page load counts once. Nothing is stored in the visitor's browser.
+  // The two keys removed here were used by the earlier consent-based counter.
+  try {
+    localStorage.removeItem("rb-consent");
+    localStorage.removeItem("rb-visit-counted");
+  } catch (e) {}
 
-  const load = () => {
-    let count = false;
-    if (window.rbConsent && window.rbConsent.stats()) {
-      try {
-        count = !(Date.now() - Number(localStorage.getItem(KEY)) < DAY);
-        if (count) localStorage.setItem(KEY, String(Date.now()));
-      } catch (e) { count = false; /* storage blocked: do not count */ }
-    }
-
-    return fetch(endpoint, {
-      method: count ? "POST" : "GET",
-      headers: { "Accept": "application/json" },
-      credentials: "same-origin",
-      cache: "no-store",
-      keepalive: true
+  fetch(endpoint, {
+    method: "POST",
+    headers: { "Accept": "application/json" },
+    credentials: "same-origin",
+    cache: "no-store",
+    keepalive: true
+  })
+    .then((response) => {
+      if (!response.ok) throw new Error(`Counter request failed: ${response.status}`);
+      return response.json();
     })
-      .then((response) => {
-        if (!response.ok) throw new Error(`Counter request failed: ${response.status}`);
-        return response.json();
-      })
-      .then((data) => {
-        if (!data || !Number.isSafeInteger(data.pageViews) || data.pageViews < 0) {
-          throw new Error("Invalid counter response");
-        }
-        showCount(data.pageViews);
-      })
-      .catch((error) => {
-        if (count) {
-          try { localStorage.removeItem(KEY); } catch (e) {}
-        }
-        showUnavailable();
-        if (window.location.hostname === "localhost") console.warn("Visitor counter:", error);
-      });
-  };
-
-  load();
-  addEventListener("rb-consent", () => {
-    if (window.rbConsent.stats()) load();
-  });
+    .then((data) => {
+      if (!data || !Number.isSafeInteger(data.pageViews) || data.pageViews < 0) {
+        throw new Error("Invalid counter response");
+      }
+      showCount(data.pageViews);
+    })
+    .catch((error) => {
+      showUnavailable();
+      if (window.location.hostname === "localhost") console.warn("Visitor counter:", error);
+    });
 })();
