@@ -180,6 +180,51 @@ body:has(.consent:not([hidden])) :is(.chat,.callfab){visibility:hidden}
 .route h2::after,.work-proof h2::after{background:linear-gradient(to right,#fff 0 44px,var(--np-red) 44px)}
 [data-theme="dark"] .band h2::after,[data-theme="dark"] .legal h1::after{background:linear-gradient(to right,#fff 0 44px,var(--np-red) 44px)}
 
+/* stage 2: the game stays on top; new headline below it, then three pathways */
+.about h1 span{display:block}
+.about h1 .kicker{font:700 16px/1.3 var(--body);margin-bottom:8px}
+.about h1 .field{font-size:.72em;line-height:1.15;margin-top:8px;border-top:4px solid var(--accent);padding-top:8px}
+.about .avail{margin-top:10px;max-width:34em;font-size:16px;font-weight:600}
+@media (min-width:1000px){.hero .shout{font-size:clamp(46px,min(5.8vw,9.5vh),96px)}.fi .hero .shout{font-size:clamp(40px,min(5vw,8.5vh),84px)}.about .lead{font-size:16px}.about .avail{font-size:15px}.about .actions{margin-top:14px}}
+
+/* three pathways: compact, under the game on wide screens */
+.hero{grid-template-areas:"shout man" "game game" "about about" "paths paths"}
+.side{display:contents}
+.hero .game{grid-area:game;max-width:540px;margin-inline:auto}
+.paths{grid-area:paths;min-width:0;padding-bottom:28px}
+.paths h2{font-family:var(--display);font-weight:800;font-size:26px;line-height:1.1;margin-bottom:10px}
+.path-grid{display:grid;gap:10px}
+.path{min-width:0;background:var(--paper);color:var(--deep);border-radius:12px;border-left:5px solid var(--deep);padding:12px 14px 6px;box-shadow:0 8px 20px rgba(11,35,73,.12)}
+.path h3{font-size:18px;line-height:1.2}
+.path p{font-size:15px;line-height:1.35;margin:2px 0 10px}
+.path .btn{width:100%;min-height:44px;font-size:16px}
+.path .btn.solid{background:var(--deep);border-color:var(--deep);color:#fff}
+.path ul{display:flex;flex-wrap:wrap;column-gap:16px;margin-top:4px}
+.path li a,.path li button{display:inline-flex;align-items:center;min-height:36px;padding:0;border:0;background:none;color:inherit;font-weight:600;font-size:15px;text-align:left;text-decoration:underline;text-underline-offset:4px}
+html:not(.js) .path [data-share]{display:none}
+.share-status{margin-left:8px;font-size:14px}
+[data-theme="dark"] .path{background:#142A57;color:#E6EFFF;border-left-color:#AFC6EC}
+[data-theme="dark"] .path .btn.solid{background:#E6EFFF;border-color:#E6EFFF;color:#081530}
+@media (min-width:700px) and (max-width:999px){.path-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1000px){.hero{grid-template-areas:"shout man game" "about man game" "about man paths";grid-template-rows:auto auto 1fr}.hero .game{margin-top:20px;align-self:start}.paths{align-self:start;padding-top:14px}}
+
+/* sound switch, scan line, truck, motion */
+.sound{display:flex;margin:6px 0 0 auto;align-items:center;gap:6px;min-height:36px;padding:0 10px;border:1px solid currentColor;border-radius:8px;background:none;color:inherit;font-size:14px;font-weight:600}
+.rack{position:relative}
+.stops li.truck{display:block;position:absolute;left:-4px;top:0;width:28px;height:28px;z-index:2;color:var(--accent);background:var(--panel);border-radius:8px;padding:4px;pointer-events:none}
+.stops li.truck::before,.stops li.truck::after{content:none}
+.truck svg{display:block;width:100%;height:100%;fill:currentColor}
+@media (prefers-reduced-motion:no-preference){
+  .rack.fresh::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--accent);box-shadow:0 0 12px 4px var(--accent);pointer-events:none;animation:scan .9s ease-in-out both}
+  @keyframes scan{0%{top:0;opacity:1}90%{opacity:1}100%{top:100%;opacity:0}}
+  .path{animation:slide .5s ease-out backwards;transition:translate .2s ease,box-shadow .2s ease}
+  .path:nth-child(2){animation-delay:.12s}.path:nth-child(3){animation-delay:.24s}
+  .path:hover{translate:0 -3px;box-shadow:0 14px 28px rgba(11,35,73,.2)}
+  @keyframes slide{from{translate:24px 0;opacity:0}}
+  .truck{transition:translate .25s ease-out}
+  html.theming,html.theming *{transition:background-color .35s,color .35s,border-color .35s!important}
+}
+.stops li:has(+ li.truck)::before{display:none}
 /* Floating contact buttons: animate when motion is allowed; keep a clear static cue otherwise. */
 @media (prefers-reduced-motion: no-preference) {
   .chat, .callfab { animation: yellow-blink 1.4s ease-out infinite; }
