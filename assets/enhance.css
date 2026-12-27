@@ -225,18 +225,7 @@ html:not(.js) .path [data-share]{display:none}
   html.theming,html.theming *{transition:background-color .35s,color .35s,border-color .35s!important}
 }
 .stops li:has(+ li.truck)::before{display:none}
-/* Floating contact buttons: animate when motion is allowed; keep a clear static cue otherwise. */
-@media (prefers-reduced-motion: no-preference) {
-  .chat, .callfab { animation: yellow-blink 1.4s ease-out infinite; }
-  @keyframes yellow-blink {
-    0% { box-shadow: 0 8px 20px rgba(0,20,60,.3), 0 0 0 0 #FFD400; }
-    70%, 100% { box-shadow: 0 8px 20px rgba(0,20,60,.3), 0 0 0 18px rgba(255,212,0,0); }
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .chat, .callfab {
-    animation: none;
-    outline: 3px solid #FFD400;
-    outline-offset: 3px;
-  }
-}
+/* Floating contact buttons blink on every device; "Stop animations" turns it off. */
+html:not(.still) :is(.chat,.callfab){animation:yellow-blink 1.4s ease-out infinite!important}
+@keyframes yellow-blink{0%{box-shadow:0 8px 20px rgba(0,20,60,.3),0 0 0 0 #FFD400}70%,100%{box-shadow:0 8px 20px rgba(0,20,60,.3),0 0 0 18px rgba(255,212,0,0)}}
+html.still :is(.chat,.callfab){animation:none;outline:3px solid #FFD400;outline-offset:3px}

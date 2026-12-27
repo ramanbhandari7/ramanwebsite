@@ -176,3 +176,27 @@ document.querySelectorAll('[data-share]').forEach(function (b) {
     setTimeout(function () { root.classList.remove('theming'); }, 400);
   }, true);
 })();
+
+/* stop or start the waving flags and blinking buttons */
+(function () {
+  var root = document.documentElement, KEY = 'rb-motion';
+  var buttons = document.querySelectorAll('[data-motion]');
+  var labels = [].map.call(buttons, function (b) { return b.textContent; });
+  function apply(still) {
+    root.classList.toggle('still', still);
+    document.querySelectorAll('.flags img').forEach(function (i) {
+      i.src = i.getAttribute('src').replace(/\.(gif|png)$/, still ? '.png' : '.gif');
+    });
+    buttons.forEach(function (b, n) { b.textContent = still ? b.getAttribute('data-on') : labels[n]; });
+  }
+  var still = false;
+  try { still = localStorage.getItem(KEY) === 'still'; } catch (e) {}
+  apply(still);
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      still = !still;
+      try { if (still) localStorage.setItem(KEY, 'still'); else localStorage.removeItem(KEY); } catch (e) {}
+      apply(still);
+    });
+  });
+})();
