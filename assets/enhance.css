@@ -229,3 +229,15 @@ html:not(.js) .path [data-share]{display:none}
 html:not(.still) :is(.chat,.callfab){animation:yellow-blink 1.4s ease-out infinite!important}
 @keyframes yellow-blink{0%{box-shadow:0 8px 20px rgba(0,20,60,.3),0 0 0 0 #FFD400}70%,100%{box-shadow:0 8px 20px rgba(0,20,60,.3),0 0 0 18px rgba(255,212,0,0)}}
 html.still :is(.chat,.callfab){animation:none;outline:3px solid #FFD400;outline-offset:3px}
+
+/* Nepal: a Himalayan ridge above the stripe. Finland: light snow over the first screen. */
+.himal{line-height:0;pointer-events:none}
+.himal svg{display:block;width:100%;height:clamp(56px,10vw,120px)}
+.himal .far{fill:#7FA3D9}.himal .cap{fill:#fff}.himal .near{fill:#002F6C}
+[data-theme="dark"] .himal .far{fill:#35538F}[data-theme="dark"] .himal .near{fill:#0E2250}
+.hero{position:relative}
+.snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3;container-type:size}
+.snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;box-shadow:0 0 3px 1px rgba(0,47,108,.35);opacity:.9}
+html:not(.still) .snow i{animation:snowfall var(--t) linear var(--d) infinite!important}
+@keyframes snowfall{to{transform:translate(var(--x),calc(100cqh + 24px))}}
+html.still .snow{display:none}

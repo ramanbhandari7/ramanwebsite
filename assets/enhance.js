@@ -200,3 +200,19 @@ document.querySelectorAll('[data-share]').forEach(function (b) {
     });
   });
 })();
+
+/* snow over the first screen; "Stop animations" hides it */
+(function () {
+  var hero = document.querySelector('.hero');
+  if (!hero) return;
+  var sky = document.createElement('div');
+  sky.className = 'snow';
+  sky.setAttribute('aria-hidden', 'true');
+  var count = window.innerWidth < 700 ? 34 : 55;
+  for (var n = 0; n < count; n++) {
+    var f = document.createElement('i'), size = 4 + Math.random() * 4, time = 9 + Math.random() * 9;
+    f.style.cssText = 'left:' + (Math.random() * 98) + '%;width:' + size + 'px;height:' + size + 'px;--t:' + time + 's;--d:-' + (Math.random() * time) + 's;--x:' + (Math.random() * 60 - 30) + 'px';
+    sky.appendChild(f);
+  }
+  hero.appendChild(sky);
+})();
