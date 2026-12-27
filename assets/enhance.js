@@ -93,3 +93,12 @@
   arm();
   if (location.hash === '#popup') setTimeout(show, 300); // to preview it straight away
 })();
+
+/* Hide the floating buttons while the footer's last row is visible, so it can stay compact. */
+(function () {
+  var end = document.querySelector('.foot-bottom');
+  if (!end || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (list) {
+    document.body.classList.toggle('at-end', list[list.length - 1].isIntersecting);
+  }).observe(end);
+})();
