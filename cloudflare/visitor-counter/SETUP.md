@@ -1,6 +1,6 @@
 # Public page-view counter (Cloudflare Workers + D1)
 
-This adds one shared public visit total to the English and Finnish footers. The browser counts at most one visit per 24 hours (a timestamp in localStorage); later loads only read the total. It does not identify people or use cookies. Automated clients that do not execute JavaScript are generally not counted.
+This adds one shared public visit total to the English and Finnish footers. A visit is counted only if the visitor allows visit statistics, at most once per 24 hours (a timestamp in localStorage); otherwise the total is only read. It does not identify people or use cookies. Automated clients that do not execute JavaScript are generally not counted.
 
 ## Files
 
