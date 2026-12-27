@@ -145,3 +145,37 @@ body:has(.consent:not([hidden])) :is(.chat,.callfab){visibility:hidden}
 .legal .tablewrap{overflow-x:auto;margin-top:14px}
 .legal table{width:100%;border-collapse:collapse;font-size:15px}
 .legal th,.legal td{text-align:left;vertical-align:top;padding:8px;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent)}
+
+/* compact footer, no underlines */
+.foot{padding-block:22px calc(16px + env(safe-area-inset-bottom,0px));font-size:14px}
+@media (min-width:700px){.foot .wrap{padding-right:max(var(--gutter-r),3vw)}.foot-bottom{margin-right:0}}
+@media (min-width:1000px){.foot{padding-bottom:16px}}
+.foot a,.foot .linkbtn{text-decoration:none}
+.foot a:not(.btn):hover,.foot .linkbtn:hover{color:var(--accent)}
+.foot-grid{gap:14px 20px}
+.foot-brand b{font-size:24px}
+.foot-brand p{margin-top:4px}
+.foot .social{margin-top:2px;gap:0 16px}
+.foot h2{font-size:13px;margin:0 0 2px}
+.foot-col a,.foot-col button,.foot .social a,.foot-legal-line a{min-height:32px}
+.foot-bottom{margin-top:12px;padding-top:12px;gap:8px}
+.foot-bottom .visitor-counter{flex-direction:row;align-items:center;gap:10px}
+.visitor-counter .label{font-size:11px}
+.visitor-counter strong{gap:3px;min-height:28px}
+.visitor-counter .d{width:20px;height:28px;font-size:18px;border-bottom-width:3px;border-radius:4px}
+@media (min-width:700px){
+  .foot-grid{grid-template-columns:1.4fr 1fr 1.5fr}
+  .foot-col ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+  .foot-bottom{flex-direction:row;justify-content:space-between}
+  .foot-bottom .visitor-counter{order:1}
+}
+/* floating buttons step aside once the bottom of the page is on screen */
+.at-end :is(.chat,.callfab){visibility:hidden}
+
+/* Nepal's colours alongside the Finnish blue and white: crimson only as thin lines */
+:root{--np-red:#DC143C;--np-blue:#003893}
+.tape{height:7px;background:linear-gradient(to bottom,var(--np-blue) 0 5px,var(--np-red) 5px)}
+.foot{border-top:3px solid var(--np-red);box-shadow:inset 0 4px 0 var(--np-blue)}
+.band h2::after,.legal h1::after{content:"";display:block;width:64px;height:7px;margin-top:12px;background:linear-gradient(to right,var(--np-blue) 0 44px,var(--np-red) 44px);border-radius:4px}
+.route h2::after,.work-proof h2::after{background:linear-gradient(to right,#fff 0 44px,var(--np-red) 44px)}
+[data-theme="dark"] .band h2::after,[data-theme="dark"] .legal h1::after{background:linear-gradient(to right,#fff 0 44px,var(--np-red) 44px)}
