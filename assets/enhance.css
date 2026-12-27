@@ -179,3 +179,19 @@ body:has(.consent:not([hidden])) :is(.chat,.callfab){visibility:hidden}
 .band h2::after,.legal h1::after{content:"";display:block;width:64px;height:7px;margin-top:12px;background:linear-gradient(to right,var(--np-blue) 0 44px,var(--np-red) 44px);border-radius:4px}
 .route h2::after,.work-proof h2::after{background:linear-gradient(to right,#fff 0 44px,var(--np-red) 44px)}
 [data-theme="dark"] .band h2::after,[data-theme="dark"] .legal h1::after{background:linear-gradient(to right,#fff 0 44px,var(--np-red) 44px)}
+
+/* Floating contact buttons: animate when motion is allowed; keep a clear static cue otherwise. */
+@media (prefers-reduced-motion: no-preference) {
+  .chat, .callfab { animation: yellow-blink 1.4s ease-out infinite; }
+  @keyframes yellow-blink {
+    0% { box-shadow: 0 8px 20px rgba(0,20,60,.3), 0 0 0 0 #FFD400; }
+    70%, 100% { box-shadow: 0 8px 20px rgba(0,20,60,.3), 0 0 0 18px rgba(255,212,0,0); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chat, .callfab {
+    animation: none;
+    outline: 3px solid #FFD400;
+    outline-offset: 3px;
+  }
+}
