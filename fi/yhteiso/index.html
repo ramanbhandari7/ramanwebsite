@@ -59,6 +59,93 @@
 <a href="mailto:ramanbhandari7@outlook.com?subject=Resurssiehdotus">Ehdota resurssia →</a>
 </section>
 </div>
+
+<section class="card feedback-card" aria-labelledby="community-poll-title">
+<h2 id="community-poll-title">Pikakysely: mitä haluaisit nähdä seuraavaksi?</h2>
+<p>Valitse aihe, josta olisi sinulle eniten hyötyä.</p>
+<form data-community-poll>
+<fieldset><legend>Valitse yksi vaihtoehto</legend>
+<label><input type="radio" name="poll" value="Työnhaku- ja työpaikkavinkit"> Työnhaku- ja työpaikkavinkit</label>
+<label><input type="radio" name="poll" value="Suomen kielen oppiminen"> Suomen kielen oppiminen</label>
+<label><input type="radio" name="poll" value="Varasto- ja logistiikkaosaaminen"> Varasto- ja logistiikkaosaaminen</label>
+<label><input type="radio" name="poll" value="Verkostoituminen rekrytoijien kanssa"> Verkostoituminen rekrytoijien kanssa</label>
+</fieldset>
+<div class="feedback-actions"><button type="submit">Tallenna valintani</button><button type="button" class="reset-poll">Tyhjennä valinta</button></div>
+<p class="poll-status" role="status" aria-live="polite">Valinta tallennetaan vain tälle laitteelle. Se ei ole julkinen äänestystulos.</p>
+</form>
+</section>
+<section class="card feedback-card" aria-labelledby="community-feedback-title">
+<h2 id="community-feedback-title">Lähetä palautetta</h2>
+<p>Kerro, mikä toimii ja mitä voisimme parantaa. Viesti avautuu omassa sähköpostisovelluksessasi.</p>
+<form data-feedback-form>
+<label for="feedback-topic">Palautteen aihe</label>
+<select id="feedback-topic" name="topic" required>
+<option value="">Valitse aihe</option><option>Verkkosivun käytettävyys</option><option>Työnhaku ja resurssit</option><option>Saavutettavuus tai mobiilikäyttö</option><option>Muu ehdotus</option>
+</select>
+<label for="feedback-message">Palautteesi</label>
+<textarea id="feedback-message" name="message" rows="4" minlength="5" maxlength="3000" required placeholder="Kirjoita palautteesi tähän..."></textarea>
+<div class="feedback-actions"><button type="submit">Jatka sähköpostiin</button></div>
+<p class="feedback-status" role="status" aria-live="polite">Älä lisää arkaluonteisia henkilötietoja. Viestiä ei tallenneta verkkosivustolle.</p>
+</form>
+</section>
+<style>
+.feedback-card fieldset{border:0;padding:0;margin:1rem 0;display:grid;gap:.8rem}
+.feedback-card legend,.feedback-card label{font-weight:650}
+.feedback-card fieldset label{display:flex;align-items:flex-start;gap:.65rem;font-weight:450;line-height:1.5}
+.feedback-card input[type=radio]{margin-top:.25rem;accent-color:#1f4f91}
+.feedback-card select,.feedback-card textarea{display:block;width:100%;margin:.45rem 0 1rem;padding:.8rem;border:1px solid var(--border,#9aabc0);border-radius:10px;background:var(--card,#fff);color:inherit;font:inherit}
+.feedback-card textarea{resize:vertical;min-height:110px}
+.feedback-actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:.9rem}
+.feedback-actions button{min-height:44px;padding:.65rem 1rem;border:1px solid #1f4f91;border-radius:999px;background:#1f4f91;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.feedback-actions button.reset-poll{background:transparent;color:inherit;border-color:currentColor}
+.feedback-card .poll-status,.feedback-card .feedback-status{font-size:.9rem;line-height:1.55;margin:.8rem 0 0;opacity:.82}
+.feedback-card button:focus-visible,.feedback-card input:focus-visible,.feedback-card select:focus-visible,.feedback-card textarea:focus-visible{outline:3px solid #d18b24;outline-offset:3px}
+@media(prefers-color-scheme:dark){.feedback-card select,.feedback-card textarea{background:#151c28;border-color:rgba(255,255,255,.25)}}
+</style>
+
+<script>
+(() => {
+  const poll = document.querySelector("[data-community-poll]");
+  if (poll) {
+    const key = "rb-community-poll-choice-v1";
+    const status = poll.querySelector(".poll-status");
+    try {
+      const saved = localStorage.getItem(key);
+      if (saved) {
+        const input = [...poll.querySelectorAll('input[name="poll"]')].find(item => item.value === saved);
+        if (input) input.checked = true;
+        status.textContent = "Aiempi valintasi on tallennettu tälle laitteelle.";
+      }
+    } catch (e) {}
+    poll.addEventListener("submit", event => {
+      event.preventDefault();
+      const selected = poll.querySelector('input[name="poll"]:checked');
+      if (!selected) { status.textContent = "Valitse ensin vaihtoehto."; return; }
+      try {
+        localStorage.setItem(key, selected.value);
+        status.textContent = "Kiitos! Valintasi tallennettiin vain tälle laitteelle, ei julkiseen äänestykseen.";
+      } catch (e) {
+        status.textContent = "Selaimesi ei salli paikallista tallennusta. Valintaasi ei tallennettu.";
+      }
+    });
+    poll.querySelector(".reset-poll")?.addEventListener("click", () => {
+      poll.reset();
+      try { localStorage.removeItem(key); } catch (e) {}
+      status.textContent = "Valinta tyhjennetty tältä laitteelta.";
+    });
+  }
+  const feedback = document.querySelector("[data-feedback-form]");
+  if (feedback) feedback.addEventListener("submit", event => {
+    event.preventDefault();
+    if (!feedback.reportValidity()) return;
+    const topic = feedback.elements.topic.value;
+    const message = feedback.elements.message.value.trim();
+    const subject = "Verkkosivupalaute: " + topic;
+    const body = "Aihe: " + topic + "\n\n" + message + "\n\n" + "Lähetetty yhteisösivun kautta.";
+    window.location.href = "mailto:ramanbhandari7@outlook.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  });
+})();
+</script>
 <div class="note"><strong>Tietosuoja:</strong> Viestit lähetetään suoraan Ramanille sähköpostitse. Viestejä ei julkaista tällä verkkosivustolla. Mahdolliset tulevat yhteisöjulkaisut tai suositukset tarkistetaan, ja ne julkaistaan vain kirjoittajan luvalla.</div>
 <div class="actions">
 <a href="https://wa.me/358414975371?text=Hei%20Raman%2C%20k%C3%A4vin%20verkkosivullasi%20ja%20haluaisin%20verkostoitua." target="_blank" rel="noopener">Lähetä WhatsApp-viesti</a>
