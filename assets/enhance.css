@@ -241,3 +241,54 @@ html.still :is(.chat,.callfab){animation:none;outline:3px solid #FFD400;outline-
 html:not(.still) .snow i{animation:snowfall var(--t) linear var(--d) infinite!important}
 @keyframes snowfall{to{transform:translate(var(--x),calc(100cqh + 24px))}}
 html.still .snow{display:none}
+
+/* other pages: Nepali prayer flags on top, a Finnish spruce forest at the foot */
+.forest{line-height:0;margin-top:24px}
+.forest svg{display:block;width:100%;height:clamp(70px,11vw,130px)}
+.forest .far{fill:#7FA3D9}.forest .near{fill:#002F6C}
+[data-theme="dark"] .forest .far{fill:#35538F}[data-theme="dark"] .forest .near{fill:#0E2250}
+/* prayer flags strung right across the page, over the Himalayas */
+.prayer{position:relative;z-index:1;overflow-x:clip;height:clamp(96px,13vw,156px);margin-bottom:-18px;pointer-events:none}
+.prayer svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.prayer img{position:absolute;left:0;top:0;height:auto;transform-origin:50% 0;filter:drop-shadow(0 3px 3px rgba(0,20,60,.18))}
+.prayer::before,.prayer::after{content:"";position:absolute;top:6px;height:calc(100% + 40px);width:4px;background:#6B5A45;border-radius:2px}
+.prayer::before{left:2px}.prayer::after{right:2px}
+.himal{position:relative;z-index:2}
+
+/* scan me: a parcel with a shipping label; the code stays dark on white so cameras can read it */
+.qr{grid-area:qr;justify-self:center;width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;gap:4px;margin-block:8px 16px}
+.parcel{position:relative;width:100%;padding:26px 14px 14px;background:var(--kraft);border-radius:8px;box-shadow:inset -10px 0 0 rgba(0,0,0,.08),0 10px 22px rgba(11,35,73,.18)}
+.parcel::before{content:"";position:absolute;top:0;left:50%;width:64px;height:26px;transform:translateX(-50%);background:var(--kraft-light)}
+.shiplabel{position:relative;display:flex;align-items:center;gap:12px;background:#fff;color:#002F6C;border-radius:4px;padding:8px 12px 8px 8px;overflow:hidden}
+.shiplabel img{width:120px;height:120px;flex:none}
+.shiplabel b{display:block;font:900 24px/1.05 var(--display);text-transform:uppercase}
+.shiplabel p{font-size:14px;font-weight:700;line-height:1.3;margin:6px 0;border-block:2px dashed #002F6C;padding-block:4px}
+.shiplabel small{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.qr a{display:inline-flex;align-items:center;min-height:36px;font-size:15px;font-weight:600;text-underline-offset:4px}
+html:not(.still) .parcel{animation:jiggle 5s ease-in-out infinite!important}
+@keyframes jiggle{0%,84%,100%{rotate:0deg}87%{rotate:-3deg}90%{rotate:3deg}93%{rotate:-2deg}96%{rotate:1deg}}
+@media (max-width:359px){.shiplabel img{width:104px;height:104px}.shiplabel b{font-size:20px}}
+
+/* alignment: hero columns share one top and bottom line, three equal cards below, full-width sections */
+.hero{grid-template-areas:"shout man" "game game" "about about" "qr qr" "paths paths"}
+.path-grid{align-items:stretch}
+@media (min-width:700px) and (max-width:999px){.path-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1000px){
+  .hero{grid-template-columns:minmax(0,1.3fr) minmax(200px,.62fr) minmax(330px,1fr);grid-template-areas:"shout man game" "about man game" "about man qr" "paths paths paths";grid-template-rows:auto auto auto auto;column-gap:clamp(16px,2.4vw,36px)}
+  .man{align-self:stretch;height:auto;width:auto;margin-top:10px;min-height:520px}
+  .man img{object-position:50% 100%}
+  .about{padding-block:14px 0}
+  .about .btn{min-height:46px;padding:0 12px;font-size:15px;gap:7px}
+  .about .actions{gap:8px}
+  .hero .game{margin-top:10px}
+  .qr{align-self:end;margin:14px 0 0;max-width:none}
+  .paths{padding:36px 0 30px}
+  .paths h2{font-size:34px;margin-bottom:14px}
+  .path-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .path{display:flex;flex-direction:column}
+  .path p{min-height:2.7em}
+}
+.stops{max-width:none}
+@media (min-width:700px){.stops li{grid-template-columns:270px minmax(0,1fr) 210px}.stops li>div{grid-column:2}.stops li.has-photo .snap{justify-self:end}}
+.sheet{max-width:none}
+@media (max-width:699px){.prayer::before,.prayer::after{height:calc(100% + 22px)}}

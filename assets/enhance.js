@@ -160,7 +160,7 @@ document.querySelectorAll('[data-share]').forEach(function (b) {
   function move() {
     wait = false;
     var r = list.getBoundingClientRect();
-    var y = Math.max(0, Math.min(r.height - 28, window.innerHeight * 0.5 - r.top));
+    var y = Math.max(44, Math.min(r.height - 28, window.innerHeight * 0.5 - r.top));
     truck.style.translate = '0 ' + Math.round(y) + 'px';
   }
   window.addEventListener('scroll', function () { if (!wait) { wait = true; requestAnimationFrame(move); } }, { passive: true });
@@ -215,4 +215,71 @@ document.querySelectorAll('[data-share]').forEach(function (b) {
     sky.appendChild(f);
   }
   hero.appendChild(sky);
+})();
+
+/* prayer flags: an uneven rope across the page that moves with the wind */
+(function () {
+  var box = document.querySelector('.prayer');
+  if (!box) return;
+  var NS = 'http://www.w3.org/2000/svg', colours = ['blue', 'white', 'red', 'green', 'yellow'];
+  var svg = document.createElementNS(NS, 'svg'), rope = document.createElementNS(NS, 'path');
+  rope.setAttribute('fill', 'none');
+  rope.setAttribute('stroke', '#6B5A45');
+  rope.setAttribute('stroke-width', '2');
+  svg.appendChild(rope);
+  box.appendChild(svg);
+  var flags = [], width = 0, size = 0, sag = 0, seen = true, frame = 0;
+
+  /* rope height at u (0 to 1): tied at both ends, loose and uneven in between */
+  function y(u, t) {
+    var loose = Math.sin(Math.PI * u);
+    var gust = 0.7 + 0.3 * Math.sin(t * 0.7);
+    return 8 + sag * loose + loose * gust * sag * (0.55 * Math.sin(u * 13 - t * 2.1) + 0.3 * Math.sin(u * 29 - t * 3.7 + 1));
+  }
+  function draw(t) {
+    var d = '', step = 12;
+    for (var x = 0; x <= width + step; x += step) {
+      var px = Math.min(x, width);
+      d += (d ? 'L' : 'M') + px + ' ' + y(px / width, t).toFixed(1);
+    }
+    rope.setAttribute('d', d);
+    flags.forEach(function (f, i) {
+      var left = f.x, l = y(left / width, t), r = y((left + size) / width, t);
+      var tilt = Math.atan2(r - l, size) * 180 / Math.PI;
+      var skew = 8 * Math.sin(t * 4.2 + i * 1.3) + 4 * Math.sin(t * 7.1 + i);
+      var lift = 1 - 0.07 * Math.abs(Math.sin(t * 3.1 + i * 0.8));
+      f.el.style.transform = 'translate(' + left + 'px,' + ((l + r) / 2 - 2).toFixed(1) + 'px) rotate(' + tilt.toFixed(1) + 'deg) skewX(' + skew.toFixed(1) + 'deg) scaleY(' + lift.toFixed(3) + ')';
+    });
+  }
+  function build() {
+    width = box.clientWidth;
+    size = Math.round(Math.max(36, Math.min(74, width * 0.05)));
+    sag = Math.max(12, box.clientHeight * 0.14);
+    var count = Math.floor((width - 16) / (size * 1.18));
+    var gap = (width - 16 - count * size) / Math.max(1, count - 1);
+    flags.forEach(function (f) { f.el.remove(); });
+    flags = [];
+    for (var i = 0; i < count; i++) {
+      var img = document.createElement('img');
+      img.src = '/images/flags/prayer-' + colours[i % 5] + '.webp';
+      img.alt = '';
+      img.style.width = size + 'px';
+      box.appendChild(img);
+      flags.push({ el: img, x: 8 + i * (size + gap) });
+    }
+    draw(1.3);
+  }
+  function tick(ms) {
+    frame = 0;
+    if (!seen || document.documentElement.classList.contains('still')) return;
+    draw(ms / 1000);
+    frame = requestAnimationFrame(tick);
+  }
+  function start() { if (!frame) frame = requestAnimationFrame(tick); }
+  build();
+  var last = width;
+  window.addEventListener('resize', function () { if (box.clientWidth !== last) { last = box.clientWidth; build(); start(); } });
+  document.addEventListener('click', function (e) { if (e.target.closest('[data-motion]')) setTimeout(start, 0); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; if (seen) start(); }).observe(box);
+  start();
 })();
