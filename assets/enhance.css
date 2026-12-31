@@ -317,7 +317,7 @@ html:not(.still) .parcel{animation:jiggle 5s ease-in-out infinite!important}
 
 
 /* Temporary New Year 2027 greeting: visible at the top of the hero, including on mobile. */
-.new-year-banner{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:fit-content;max-width:100%;margin:0 0 14px;padding:10px 13px;border:1px solid #D7B45A;border-left:4px solid #D7B45A;border-radius:12px;background:linear-gradient(120deg,#FFF9E8,#FFFFFF);color:#17345F;box-shadow:0 8px 22px rgba(0,30,75,.12);font-family:var(--body);font-size:clamp(12px,1.3vw,15px);font-weight:600;line-height:1.28;letter-spacing:0;text-transform:none;white-space:normal;overflow-wrap:anywhere;position:relative;z-index:4}
+.new-year-banner{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:fit-content;max-width:calc(100% - 24px);margin:14px auto;padding:10px 13px;border:1px solid #D7B45A;border-left:4px solid #D7B45A;border-radius:12px;background:linear-gradient(120deg,#FFF9E8,#FFFFFF);color:#17345F;box-shadow:0 8px 22px rgba(0,30,75,.12);font-family:var(--body);font-size:clamp(12px,1.3vw,15px);font-weight:600;line-height:1.28;letter-spacing:0;text-transform:none;white-space:normal;overflow-wrap:anywhere;position:relative;z-index:4}
 .new-year-banner .ny-title{font-size:clamp(14px,1.55vw,18px);font-weight:800;letter-spacing:.045em;color:#805A12}
 .new-year-banner .ny-line{font-size:clamp(12px,1.2vw,14px);font-weight:700}
 .new-year-banner .ny-wish{max-width:48ch;font-size:clamp(11px,1.05vw,13px);font-weight:500;line-height:1.35;opacity:.88}
