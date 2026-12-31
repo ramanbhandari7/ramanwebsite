@@ -342,17 +342,19 @@ document.querySelectorAll('[data-share]').forEach(function (b) {
     var yaw=Math.sin(t*.32)*.24,roll=Math.sin(t*.21)*.035;
     var scale=.94+Math.sin(t*.42)*.045;
     ctx.save();ctx.translate(w*.5+pointer.x*13,h*.47+pointer.y*9);ctx.rotate(roll);ctx.scale(scale,scale);
-    var base=Math.min(w/7.8,h/3.5);
-    var a=.62+.16*(.5+.5*Math.sin(t*.8));
-    drawText('HAPPY NEW YEAR 2027',0,0,Math.max(18,Math.min(62,base)),18,yaw,a);
+    var base=Math.max(20,Math.min(54,w/7.2,h/5.2));
+    var a=.82+.12*(.5+.5*Math.sin(t*.8));
+    // Two balanced lines keep the complete wish inside narrow phone screens.
+    drawText('HAPPY NEW YEAR',0,-base*.48,base,18,yaw,a);
+    drawText('2027',0,base*.62,base*1.22,22,yaw,a);
     ctx.restore();
     // Fine orbit arcs frame the lettering without adding any other words or symbols.
     ctx.save();ctx.translate(w*.5,h*.48);ctx.rotate(t*.12);
     ctx.beginPath();ctx.ellipse(0,0,w*.39,Math.max(24,h*.19),-.12,0,Math.PI*2);
     ctx.strokeStyle='rgba(222,185,119,.24)';ctx.lineWidth=1.2;ctx.shadowBlur=12;ctx.shadowColor='rgba(255,204,120,.45)';ctx.stroke();ctx.restore();
-    raf=requestAnimationFrame(draw);
+    if(!reduced.matches)raf=requestAnimationFrame(draw);
   }
-  function start(){if(!raf&&visible&&!document.hidden&&!document.documentElement.classList.contains('still')&&!reduced.matches){last=0;raf=requestAnimationFrame(draw);}}
+  function start(){if(!raf&&visible&&!document.hidden&&!document.documentElement.classList.contains('still')){last=0;raf=requestAnimationFrame(draw);}}
   function stop(){if(raf)cancelAnimationFrame(raf);raf=0;}
   resize();
   if('IntersectionObserver'in window)new IntersectionObserver(function(es){visible=es[0].isIntersecting;if(visible)start();else stop();}).observe(hero);else start();
