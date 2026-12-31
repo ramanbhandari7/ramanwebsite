@@ -283,3 +283,56 @@ document.querySelectorAll('[data-share]').forEach(function (b) {
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; if (seen) start(); }).observe(box);
   start();
 })();
+
+/* New Year 2027: subtle 2.5D drifting starfield behind the original hero content. */
+(function () {
+  var canvas = document.querySelector('.hero-ambient'), hero = canvas && canvas.closest('.hero');
+  if (!canvas || !hero) return;
+  var ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)'), width = 0, height = 0, dpr = 1, dots = [], raf = 0, visible = true, last = 0;
+  var pointer = { x: 0, y: 0 }, target = { x: 0, y: 0 };
+  function resize() {
+    var r = hero.getBoundingClientRect();
+    width = Math.max(1, r.width); height = Math.max(1, r.height);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var count = Math.max(28, Math.min(76, Math.round(width * height / 14500)));
+    dots = Array.from({ length: count }, function () { return { x: Math.random()*width, y: Math.random()*height, z: .25+Math.random()*.75, r: .5+Math.random()*1.7, phase: Math.random()*Math.PI*2, drift: .12+Math.random()*.42 }; });
+  }
+  function draw(now) {
+    raf = 0;
+    if (!visible || document.hidden || document.documentElement.classList.contains('still') || reduced.matches) return;
+    if (now-last < 30) { raf = requestAnimationFrame(draw); return; }
+    var dt = Math.min(.05, (now-last)/1000 || .016); last = now;
+    ctx.clearRect(0,0,width,height);
+    pointer.x += (target.x-pointer.x)*.025; pointer.y += (target.y-pointer.y)*.025;
+    dots.forEach(function (p) {
+      p.y -= p.drift*p.z*dt*12;
+      if (p.y < -4) { p.y = height+4; p.x = Math.random()*width; }
+      var x = p.x + pointer.x*p.z*18, y = p.y + pointer.y*p.z*12;
+      var glow = .28 + (Math.sin(now*.0007+p.phase)+1)*.22;
+      ctx.beginPath(); ctx.arc(x,y,p.r*p.z,0,Math.PI*2);
+      ctx.fillStyle = p.phase > 3.8 ? 'rgba(242,204,137,'+glow+')' : 'rgba(103,157,222,'+glow+')'; ctx.fill();
+      if (p.z > .78 && p.phase > 4.8) {
+        ctx.beginPath(); ctx.moveTo(x-7*p.z,y+2*p.z); ctx.lineTo(x+7*p.z,y-2*p.z);
+        ctx.strokeStyle = 'rgba(242,204,137,'+(glow*.42)+')'; ctx.lineWidth=.7; ctx.stroke();
+      }
+    });
+    raf = requestAnimationFrame(draw);
+  }
+  function start() { if (!raf && visible && !document.hidden && !document.documentElement.classList.contains('still') && !reduced.matches) { last=0; raf=requestAnimationFrame(draw); } }
+  function stop() { if (raf) cancelAnimationFrame(raf); raf=0; }
+  resize();
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (entries) { visible=entries[0].isIntersecting; if (visible) start(); else stop(); }).observe(hero);
+  else start();
+  window.addEventListener('resize', function () { resize(); start(); }, { passive:true });
+  hero.addEventListener('pointermove', function (e) { var r=hero.getBoundingClientRect(); target.x=(e.clientX-r.left)/r.width-.5; target.y=(e.clientY-r.top)/r.height-.5; }, { passive:true });
+  hero.addEventListener('pointerleave', function () { target.x=0; target.y=0; }, { passive:true });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
+  reduced.addEventListener('change', function () { if (reduced.matches) stop(); else start(); });
+  var motionObserver = new MutationObserver(function () { if (document.documentElement.classList.contains('still')) stop(); else start(); });
+  motionObserver.observe(document.documentElement,{ attributes:true, attributeFilter:['class'] });
+  start();
+})();
