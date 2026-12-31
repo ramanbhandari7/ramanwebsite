@@ -329,4 +329,4 @@ html:not(.still) .parcel{animation:jiggle 5s ease-in-out infinite!important}
 [data-theme="dark"] .hero-ambient{opacity:1}
 [data-theme="dark"] .hero::before{background:radial-gradient(ellipse at 18% 18%,rgba(51,123,220,.22),transparent 38%),radial-gradient(ellipse at 78% 12%,rgba(218,169,91,.12),transparent 32%),radial-gradient(ellipse at 60% 75%,rgba(83,137,204,.16),transparent 42%)}
 .still .hero::before,.still .hero::after{animation:none}
-@media(prefers-reduced-motion:reduce){.hero::before,.hero::after{animation:none!important}.hero-ambient{display:none}}
+@media(prefers-reduced-motion:reduce){.hero::before,.hero::after{animation:none!important}.hero-ambient{display:block!important}}
