@@ -352,3 +352,41 @@ html:not(.still) .parcel{animation:jiggle 5s ease-in-out infinite!important}
 @keyframes ny-twinkle{0%,100%{opacity:.45;transform:scale(.75) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(24deg)}}
 @media(max-width:699px){.new-year-banner{width:100%;gap:6px;margin-bottom:12px;padding:18px 16px;border-radius:15px}.new-year-banner .ny-title{font-size:clamp(25px,8vw,35px)}.new-year-banner .ny-line{max-width:31ch;font-size:12px;line-height:1.45}.new-year-banner .ny-wish{max-width:35ch;font-size:11px}.new-year-banner .ny-burst-a{right:13%;top:10%;font-size:22px}.new-year-banner .ny-burst-b{right:5%;top:55%;font-size:15px}}
 @media(prefers-reduced-motion:reduce){.new-year-banner,.new-year-banner::before,.new-year-banner .ny-burst,.new-year-banner .ny-rule{animation:none!important}.new-year-banner::before{display:none}}
+
+
+/* New Year 2027: editorial sunrise experience, shared across English and Finnish homepages. */
+.ny-opening{position:relative;isolation:isolate;overflow:hidden;margin:0 auto 30px;padding:clamp(34px,6vw,76px) max(20px,calc((100vw - 1180px)/2));background:radial-gradient(ellipse at 76% 92%,rgba(228,157,92,.2),transparent 36%),linear-gradient(112deg,#06142c 0%,#102d50 52%,#1d4564 100%);color:#f7f5ef}
+.ny-opening::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.22;background-image:radial-gradient(1px 1px at 12% 24%,#fff 99%,transparent),radial-gradient(2px 2px at 44% 17%,#fff 99%,transparent),radial-gradient(1px 1px at 83% 30%,#fff 99%,transparent),radial-gradient(1px 1px at 67% 12%,#fff 99%,transparent),radial-gradient(1px 1px at 27% 62%,#fff 99%,transparent);background-size:320px 190px}
+.ny-opening-inner{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr);align-items:center;gap:clamp(20px,5vw,70px);max-width:1180px;margin:auto;min-height:clamp(330px,38vw,460px)}
+.ny-copy{position:relative;z-index:2;max-width:610px;animation:ny-copy-in .9s cubic-bezier(.2,.8,.2,1) both}
+.ny-eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 20px;color:#e8c98c;font:800 10px/1.4 var(--body);letter-spacing:.2em}
+.ny-eyebrow span{width:26px;height:1px;background:#e8c98c}
+.ny-copy h2{margin:0;color:#fff;font:900 clamp(58px,9vw,112px)/.82 var(--display);letter-spacing:-.045em}
+.ny-copy h2 em{font-style:normal;color:#f0cc86;text-shadow:0 5px 35px rgba(238,188,112,.2)}
+.ny-subtitle{max-width:520px;margin:24px 0 0;color:#fff;font:700 clamp(17px,2.1vw,23px)/1.35 var(--body)}
+.ny-message{max-width:490px;margin:12px 0 0;color:#d4dfeb;font:400 14px/1.65 var(--body)}
+.ny-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:24px}
+.ny-actions a{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:46px;padding:0 18px;border-radius:4px;font:700 13px/1 var(--body);text-decoration:none;transition:transform .2s ease,background .2s ease,border-color .2s ease}
+.ny-actions a:hover{transform:translateY(-2px)}
+.ny-primary{background:#f0cc86;color:#142744;border:1px solid #f0cc86}
+.ny-primary span{font-size:19px;line-height:0}
+.ny-secondary{color:#fff;border:1px solid rgba(255,255,255,.42);background:rgba(255,255,255,.04)}
+.ny-secondary:hover{background:rgba(255,255,255,.12)}
+.ny-art{position:relative;align-self:stretch;min-height:290px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.ny-sun{position:absolute;width:clamp(170px,25vw,310px);aspect-ratio:1;border-radius:50%;top:12%;left:50%;transform:translateX(-50%);background:radial-gradient(circle at 50% 50%,#fff0c8 0%,#f2c77f 34%,rgba(227,151,98,.62) 57%,rgba(227,151,98,0) 72%);filter:blur(.3px);animation:ny-sun-rise 1.8s cubic-bezier(.2,.7,.2,1) both}
+.ny-orbit{position:absolute;left:50%;top:52%;width:clamp(250px,35vw,430px);height:clamp(95px,13vw,150px);border:1px solid rgba(242,211,157,.36);border-radius:50%;transform:translate(-50%,-50%) rotate(-18deg)}
+.ny-orbit-two{width:clamp(290px,40vw,490px);height:clamp(125px,17vw,195px);transform:translate(-50%,-50%) rotate(18deg);border-color:rgba(220,232,241,.18)}
+.ny-year{position:relative;z-index:1;margin-top:10px;color:#fff;font:900 clamp(78px,13vw,160px)/.8 var(--display);letter-spacing:-.07em;text-shadow:0 8px 35px rgba(0,0,0,.24);animation:ny-year-in 1.2s .15s cubic-bezier(.2,.8,.2,1) both}
+.ny-skyline{position:absolute;bottom:0;left:-4%;width:108%;height:34%;color:#07182f;filter:drop-shadow(0 -2px 12px rgba(240,204,134,.12))}
+.ny-art-caption{position:absolute;bottom:12px;right:4px;color:#f0cc86;font:800 8px/1 var(--body);letter-spacing:.2em}
+.ny-star{position:absolute;color:#f5dba8;text-shadow:0 0 16px rgba(245,219,168,.8)}
+.ny-star-one{top:18%;right:16%;font-size:22px;animation:ny-star-pulse 3s ease-in-out infinite}
+.ny-star-two{top:34%;left:12%;font-size:16px;animation:ny-star-pulse 3.8s .7s ease-in-out infinite}
+.ny-star-three{top:13%;left:35%;font-size:28px;opacity:.65}
+.ny-opening[hidden]{display:none!important}
+@keyframes ny-copy-in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ny-year-in{from{opacity:0;transform:translateY(22px) scale(.94);letter-spacing:.02em}to{opacity:1;transform:translateY(0) scale(1);letter-spacing:-.07em}}
+@keyframes ny-sun-rise{from{opacity:0;transform:translate(-50%,35px) scale(.84)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+@keyframes ny-star-pulse{0%,100%{opacity:.42;transform:scale(.8) rotate(0)}50%{opacity:1;transform:scale(1.18) rotate(18deg)}}
+@media(max-width:700px){.ny-opening{margin-bottom:20px;padding:36px 20px 20px}.ny-opening-inner{grid-template-columns:1fr;gap:0;min-height:0}.ny-copy{padding-bottom:8px}.ny-eyebrow{font-size:9px;letter-spacing:.15em;margin-bottom:16px}.ny-copy h2{font-size:clamp(64px,18vw,92px)}.ny-subtitle{font-size:18px;margin-top:20px}.ny-message{font-size:13px}.ny-actions{gap:9px;margin-top:20px}.ny-actions a{min-height:44px;padding-inline:14px}.ny-art{min-height:205px;margin-top:-3px}.ny-sun{top:2%;width:185px}.ny-year{font-size:clamp(90px,27vw,132px);margin-top:0}.ny-skyline{height:42%}.ny-art-caption{bottom:7px;right:0;font-size:7px}}
+@media(prefers-reduced-motion:reduce){.ny-copy,.ny-year,.ny-sun,.ny-star{animation:none!important}.ny-actions a{transition:none}}
