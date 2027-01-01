@@ -284,7 +284,7 @@ document.querySelectorAll('[data-share]').forEach(function (b) {
   start();
 })();
 
-/* New Year 2027: a single animated 3D greeting, integrated into the original hero background. */
+/* New Year 2027: soft light and stars behind the hero; the greeting itself is a strip above it. */
 (function () {
   var canvas=document.querySelector('.hero-ambient'),hero=canvas&&canvas.closest('.hero');
   if(!canvas||!hero)return;
@@ -302,26 +302,6 @@ document.querySelectorAll('[data-share]').forEach(function (b) {
       return{x:Math.random(),y:Math.random(),z:.25+Math.random()*.75,r:.5+Math.random()*1.5,p:Math.random()*6.28};
     });
   }
-  function drawText(text,x,y,size,depth,tilt,alpha){
-    ctx.save();ctx.translate(x,y);ctx.transform(1,0,tilt,1,0,0);
-    ctx.font='900 '+size+'px "Big Shoulders Display", Impact, sans-serif';
-    ctx.textAlign='center';ctx.textBaseline='middle';
-    ctx.lineJoin='round';
-    // Perspective-like extruded sides: the same single wish, never additional copy.
-    for(var i=depth;i>0;i--){
-      ctx.fillStyle='rgba(8,39,91,'+(alpha*.035)+')';
-      ctx.fillText(text,i*1.35,i*1.55);
-    }
-    ctx.shadowColor='rgba(255,203,112,'+alpha*.8+')';ctx.shadowBlur=22;
-    ctx.lineWidth=Math.max(1,size*.035);ctx.strokeStyle='rgba(255,226,169,'+alpha*.72+')';
-    ctx.strokeText(text,0,0);
-    var grad=ctx.createLinearGradient(0,-size*.65,0,size*.65);
-    grad.addColorStop(0,'rgba(255,255,255,'+alpha+')');
-    grad.addColorStop(.48,'rgba(255,222,157,'+alpha+')');
-    grad.addColorStop(1,'rgba(177,205,255,'+(alpha*.9)+')');
-    ctx.fillStyle=grad;ctx.fillText(text,0,0);
-    ctx.restore();
-  }
   function draw(now){
     raf=0;if(!visible||document.hidden||document.documentElement.classList.contains('still')||reduced.matches)return;
     if(now-last<30){raf=requestAnimationFrame(draw);return;}
@@ -338,20 +318,6 @@ document.querySelectorAll('[data-share]').forEach(function (b) {
       ctx.beginPath();ctx.arc(x,y,s.r*s.z,0,Math.PI*2);
       ctx.fillStyle='rgba(255,224,171,'+(.18+.45*(.5+.5*Math.sin(t*1.4+s.p)))+')';ctx.fill();
     });
-    // One sculpted 3D greeting sweeps slowly through the depth of the hero.
-    var yaw=Math.sin(t*.32)*.24,roll=Math.sin(t*.21)*.035;
-    var scale=.94+Math.sin(t*.42)*.045;
-    ctx.save();ctx.translate(w*.5+pointer.x*13,h*.47+pointer.y*9);ctx.rotate(roll);ctx.scale(scale,scale);
-    var base=Math.max(20,Math.min(54,w/7.2,h/5.2));
-    var a=.82+.12*(.5+.5*Math.sin(t*.8));
-    // Two balanced lines keep the complete wish inside narrow phone screens.
-    drawText('HAPPY NEW YEAR',0,-base*.48,base,18,yaw,a);
-    drawText('2027',0,base*.62,base*1.22,22,yaw,a);
-    ctx.restore();
-    // Fine orbit arcs frame the lettering without adding any other words or symbols.
-    ctx.save();ctx.translate(w*.5,h*.48);ctx.rotate(t*.12);
-    ctx.beginPath();ctx.ellipse(0,0,w*.39,Math.max(24,h*.19),-.12,0,Math.PI*2);
-    ctx.strokeStyle='rgba(222,185,119,.24)';ctx.lineWidth=1.2;ctx.shadowBlur=12;ctx.shadowColor='rgba(255,204,120,.45)';ctx.stroke();ctx.restore();
     if(!reduced.matches)raf=requestAnimationFrame(draw);
   }
   function start(){if(!raf&&visible&&!document.hidden&&!document.documentElement.classList.contains('still')){last=0;raf=requestAnimationFrame(draw);}}
