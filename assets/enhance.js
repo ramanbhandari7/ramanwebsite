@@ -332,3 +332,95 @@ document.querySelectorAll('[data-share]').forEach(function (b) {
   new MutationObserver(function(){if(document.documentElement.classList.contains('still'))stop();else start();}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
   start();
 })();
+
+/* New Year wish: soft bells, a spoken greeting and fireworks, once per visit.
+   Browsers only allow sound after a tap, click or key press, so it waits for one, and at least 3 seconds. */
+(function () {
+  if (!document.querySelector('.ny') || new Date() > new Date(2027, 0, 31)) return;
+  var Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) return;
+  var KEY = 'rb-ny-played', fi = document.documentElement.lang === 'fi', synth = window.speechSynthesis;
+  try { if (sessionStorage.getItem(KEY)) return; } catch (e) {}
+  var arrived = Date.now(), ctx, master, stopBtn, timers = [], started = false;
+  var events = ['pointerup', 'keydown', 'touchend'];
+  var wishes = [
+    { lang: 'en', text: 'Happy New Year, twenty twenty-seven!' },
+    { lang: 'fi', text: 'Hyvää uutta vuotta!' }
+  ];
+  if (fi) wishes.reverse();
+  var female = /female|zira|aria|jenny|sonia|libby|samantha|karen|moira|tessa|victoria|serena|satu|heidi|noora|selma/i;
+
+  function voiceFor(lang) {
+    var list = synth ? synth.getVoices().filter(function (v) { return v.lang.toLowerCase().indexOf(lang) === 0; }) : [];
+    return list.filter(function (v) { return female.test(v.name); })[0] || list[0];
+  }
+  function bell(freq, at, len, level) {
+    var o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + at;
+    o.type = 'triangle'; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(level, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t + len);
+  }
+  function music() {
+    var tune = [523, 659, 784, 1047, 880, 784, 988, 1175, 1047, 784, 880, 1047, 1319, 1175, 1047];
+    tune.forEach(function (f, i) { bell(f, i * 0.42, 1.1, 0.07); });
+    [262, 330, 392].forEach(function (f) { bell(f, 0, 6.5, 0.025); });
+  }
+  function speak() {
+    if (!synth) return;
+    synth.cancel();
+    wishes.forEach(function (w) {
+      var voice = voiceFor(w.lang);
+      if (!voice) return; /* never read Finnish with an English voice */
+      var u = new SpeechSynthesisUtterance(w.text);
+      u.voice = voice; u.lang = voice.lang; u.rate = 0.92; u.pitch = 1.1;
+      synth.speak(u);
+    });
+  }
+  function fireworks() {
+    if (document.documentElement.classList.contains('still')) return;
+    var sky = document.createElement('div'), colours = ['#FFD400', '#2F6BD8', '#FFFFFF', '#FFE09A'];
+    sky.className = 'ny-sky'; sky.setAttribute('aria-hidden', 'true');
+    for (var b = 0; b < 5; b++) {
+      var x = 12 + Math.random() * 76, y = 14 + Math.random() * 40;
+      for (var n = 0; n < 26; n++) {
+        var p = document.createElement('i'), a = n / 26 * Math.PI * 2, d = 60 + Math.random() * 70;
+        p.style.cssText = 'left:' + x + '%;top:' + y + '%;background:' + colours[(b + n) % 4] + ';--x:' + Math.cos(a) * d + 'px;--y:' + Math.sin(a) * d + 'px;animation-delay:' + (b * 0.7) + 's';
+        sky.appendChild(p);
+      }
+    }
+    document.body.appendChild(sky);
+    timers.push(setTimeout(function () { sky.remove(); }, 5000));
+  }
+  function finish() {
+    timers.forEach(clearTimeout);
+    if (synth) synth.cancel();
+    if (ctx) { ctx.close(); ctx = null; }
+    if (stopBtn) stopBtn.remove();
+    var sky = document.querySelector('.ny-sky');
+    if (sky) sky.remove();
+  }
+  function play() {
+    try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+    stopBtn = document.createElement('button');
+    stopBtn.type = 'button'; stopBtn.className = 'ny-stop';
+    stopBtn.textContent = fi ? '■ Pysäytä ääni' : '■ Stop sound';
+    stopBtn.addEventListener('click', finish);
+    document.body.appendChild(stopBtn);
+    music(); fireworks(); speak();
+    timers.push(setTimeout(finish, 8000));
+  }
+  function onGesture() {
+    if (started) return;
+    started = true;
+    events.forEach(function (n) { document.removeEventListener(n, onGesture, true); });
+    ctx = new Ctx(); ctx.resume();
+    master = ctx.createGain(); master.connect(ctx.destination);
+    /* iPhones only speak later if speech was first used during the tap */
+    if (synth) { synth.getVoices(); synth.speak(new SpeechSynthesisUtterance('')); }
+    var wait = Math.max(0, 3000 - (Date.now() - arrived));
+    if (wait) timers.push(setTimeout(play, wait)); else play();
+  }
+  events.forEach(function (n) { document.addEventListener(n, onGesture, true); });
+})();
