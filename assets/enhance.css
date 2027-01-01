@@ -330,3 +330,38 @@ html:not(.still) .parcel{animation:jiggle 5s ease-in-out infinite!important}
 [data-theme="dark"] .hero::before{background:radial-gradient(ellipse at 18% 18%,rgba(51,123,220,.22),transparent 38%),radial-gradient(ellipse at 78% 12%,rgba(218,169,91,.12),transparent 32%),radial-gradient(ellipse at 60% 75%,rgba(83,137,204,.16),transparent 42%)}
 .still .hero::before,.still .hero::after{animation:none}
 @media(prefers-reduced-motion:reduce){.hero::before,.hero::after{animation:none!important}.hero-ambient{display:block!important}}
+
+@media (min-width:1000px){.about .proof{display:grid;grid-template-columns:repeat(2,max-content)}}
+#contact a:not(.btn)[href^="mailto:"],#contact a:not(.btn)[href^="tel:"]{display:inline-block;min-height:28px;line-height:28px}
+
+/* New Year greeting: 3D lettering floating on the hero background, in space kept clear for it */
+.hero{--ny:clamp(128px,14vw,190px);padding-top:var(--ny)}
+.hero>p.ny{position:absolute!important;grid-area:auto;top:0;left:0;right:0;height:var(--ny);display:flex;align-items:center;justify-content:center;perspective:800px;pointer-events:none;text-align:center}
+.ny-in{display:flex;flex-direction:column;align-items:center;gap:10px;max-width:100%}
+.ny b{display:block;font:900 clamp(34px,7.6vw,108px)/1 var(--display);text-transform:uppercase;color:#002F6C;text-shadow:1px 1px 0 #FFD400,2px 2px 0 #F2C800,3px 3px 0 #E0B800,4px 4px 0 #CCA600,5px 5px 0 #B89500,6px 6px 0 #A38400,10px 14px 22px rgba(0,30,80,.28)}
+.ny-more{display:flex;flex-wrap:wrap;justify-content:center;column-gap:22px;font-weight:700;color:var(--deep)}
+[data-theme="dark"] .ny b{color:#FFE09A;text-shadow:1px 1px 0 #C99A3B,2px 2px 0 #B98A30,3px 3px 0 #A87B27,4px 4px 0 #8F6820,5px 5px 0 #765519,6px 6px 0 #5C4213,10px 14px 22px rgba(0,0,0,.5)}
+[data-theme="dark"] .ny-more{color:#E6EFFF}
+html:not(.still) .ny b{animation:ny-turn 6s ease-in-out infinite alternate!important}
+@keyframes ny-turn{from{transform:rotateY(-14deg) rotateX(6deg) scale(.94)}50%{transform:none}to{transform:rotateY(14deg) rotateX(6deg) scale(.94)}}
+@media (max-width:699px){.ny b{font-size:clamp(32px,12.5vw,64px);max-width:7em;text-wrap:balance}.ny-more{font-size:14px;column-gap:14px}}
+@media (max-width:699px){.hero{--ny:176px}.ny b{font-size:clamp(30px,11.5vw,56px)}}
+/* both languages in the big lettering; each fits one line on phones and computers */
+.hero{--ny:clamp(140px,17vw,224px)}
+.ny-in{gap:clamp(8px,1.2vw,16px)}
+.ny b{font-size:clamp(25px,7.6vw,78px);line-height:1.08;max-width:none;white-space:nowrap}
+.ny b+b{animation-delay:-3s!important}
+@media (max-width:699px){.hero{--ny:144px}.ny b{font-size:clamp(25px,8.2vw,54px);max-width:none;text-wrap:nowrap}.ny b:first-child,.ny b+b{text-shadow:1px 1px 0 #FFD400,2px 2px 0 #E0B800,3px 3px 0 #B89500,5px 7px 10px rgba(0,30,80,.25)}
+  [data-theme="dark"] .ny b:first-child,[data-theme="dark"] .ny b+b{text-shadow:1px 1px 0 #B98A30,2px 2px 0 #8F6820,3px 3px 0 #5C4213,5px 7px 10px rgba(0,0,0,.45)}}
+@media (min-width:700px){.ny b{font-size:clamp(40px,5.2vw,70px)}}
+/* wide screens: greeting and full photo fit the first screen together */
+@media (min-width:1000px){
+  .hero{--ny:clamp(112px,19vh,200px)}
+  .ny-in{gap:4px}
+  .ny b{font-size:clamp(34px,min(5.2vw,6.6vh),76px);line-height:1.04}
+  .hero .man{align-self:start;min-height:0;height:clamp(360px,calc(100vh - 73px - var(--ny) - 20px),760px);margin-top:4px}
+  .hero .man img{width:100%;height:100%;object-fit:contain;object-position:50% 0}
+}
+/* the hero background runs the full width; its content stays in the same column as before */
+.hero.wrap{max-width:none;padding-left:max(var(--gutter-l),3vw,calc((100% - 1400px)/2 + 42px));padding-right:max(var(--gutter-r),3vw,calc((100% - 1400px)/2 + 42px))}
+@media (min-width:1000px){.hero{--ny:clamp(128px,21vh,210px)}}
